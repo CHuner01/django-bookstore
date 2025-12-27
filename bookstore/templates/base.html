@@ -1,0 +1,50 @@
+{% load static django_bootstrap5 %}
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Книжный магазин{% endblock %}</title>
+    {% bootstrap_css %}
+</head>
+<body>
+
+<header class="p-3 mb-3 border-bottom bg-light">
+    <div class="container">
+        <div class="d-flex flex-wrap align-items-center justify-content-center justify-content-lg-start">
+            <a href="{% url 'catalog:index' %}" class="d-flex align-items-center mb-2 mb-lg-0 text-dark text-decoration-none">
+                <h4>Книжный магазин</h4>
+            </a>
+            <ul class="nav col-12 col-lg-auto me-lg-auto mb-2 justify-content-center mb-md-0">
+            </ul>
+
+            <div class="text-end">
+                {% if user.is_authenticated %}
+                    <a href="{% url 'catalog:cart_view' %}" class="btn btn-outline-secondary me-2">Корзина</a>
+                    <span class="me-2">Привет, {{ user.username }}!</span>
+                    <a href="{% url 'logout' %}" class="btn btn-outline-primary me-2">Выйти</a>
+                {% else %}
+                    <a href="{% url 'login' %}" class="btn btn-outline-primary me-2">Войти</a>
+                    <a href="{% url 'catalog:signup' %}" class="btn btn-primary">Регистрация</a>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</header>
+
+<main>
+    <div class="container py-4">
+        {% block content %}
+        {% endblock %}
+    </div>
+</main>
+
+<footer class="pt-4 my-md-5 pt-md-5 border-top">
+    <div class="container">
+        <p class="text-center text-muted">&copy; 2025 Книжный магазин</p>
+    </div>
+</footer>
+
+{% bootstrap_javascript %}
+</body>
+</html>

@@ -1,0 +1,16 @@
+<div class="col">
+    <div class="card h-100">
+        <div class="card-body">
+            <h5 class="card-title">{{ book.title }}</h5>
+            <h6 class="card-subtitle mb-2 text-muted">{{ book.author.name }}</h6>
+            <p class="card-text">{{ book.text|truncatewords:20 }}</p>
+            <div class="d-flex justify-content-between align-items-center">
+                <a href="{% url 'catalog:book_detail' book.id %}" class="btn btn-sm btn-outline-secondary">Подробнее</a>
+                <span class="text-muted">{{ book.price }} ₽</span>
+            </div>
+        </div>
+        <div class="card-footer">
+            <small class="text-muted">Жанр: <a href="{% url 'catalog:genre_books' book.genre.slug %}">{{ book.genre.name }}</a></small>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,20 @@
+# База данных
+db.sqlite3
+
+# Виртуальное окружение
+venv/
+
+# Папки для статических и медиа файлов
+static/
+media/
+
+# Файлы PyCharm
+.idea/
+
+# Кэш Python
+__pycache__/
+*.pyc
+
+# Файлы операционной системы
+.DS_Store
+Thumbs.db

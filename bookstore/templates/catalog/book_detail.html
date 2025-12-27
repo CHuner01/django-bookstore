@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+{% load django_bootstrap5 %}
+
+{% block title %}{{ book.title }}{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-8 offset-md-2">
+        <div class="card">
+            <div class="card-body">
+                <h1 class="card-title">{{ book.title }}</h1>
+                <h6 class="card-subtitle mb-2 text-muted">Автор: {{ book.author.name }}</h6>
+                <h6 class="card-subtitle mb-2 text-muted">Жанр: <a href="{% url 'catalog:genre_books' book.genre.slug %}">{{ book.genre.name }}</a></h6>
+                <h6 class="card-subtitle mb-2 text-muted">Дата публикации: {{ book.pub_date|date:"d E Y" }}</h6>
+
+                <p class="card-text mt-4">{{ book.text|linebreaksbr }}</p>
+                <hr>
+                <div class="d-flex justify-content-between align-items-center">
+                    <h4 class="text-end mb-0">{{ book.price }} ₽</h4>
+                    <a href="{% url 'catalog:add_to_cart' book.id %}" class="btn btn-primary">Добавить в корзину</a>
+                </div>
+            </div>
+        </div>
+            </div>
+        </div>
+
+        <div class="card mt-4">
+            <div class="card-body">
+                <h4 class="mb-4">Отзывы ({{ reviews.count }})</h4>
+                {% if user.is_authenticated %}
+                    <form action="{% url 'catalog:add_review' book.id %}" method="post" class="mb-4">
+                        {% csrf_token %}
+                        {% bootstrap_form form %}
+                        <button type="submit" class="btn btn-primary">Оставить отзыв</button>
+                    </form>
+                {% else %}
+                    <p><a href="{% url 'login' %}?next={{ request.path }}">Войдите</a>, чтобы оставить отзыв.</p>
+                {% endif %}
+                <hr>
+                {% for review in reviews %}
+                    <div class="mb-3">
+                        <strong>@{{ review.author.username }}</strong>
+                        <small class="text-muted">{{ review.created_at|date:"d.m.Y H:i" }}</small>
+                        <p>{{ review.text|linebreaksbr }}</p>
+                    </div>
+                {% empty %}
+                    <p>Отзывов пока нет. Будьте первым!</p>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
